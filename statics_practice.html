@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statics exam preparation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=STIX+Two+Text:ital@1&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--desk:light-dark(#e9e8e4,#0b0c0e);--paper:light-dark(#ffffff,#17191d);--ink:light-dark(#14161a,#e8e6e0);--mute:light-dark(#5b5f66,#a3a6ac);--rule:light-dark(#c8c8c2,#3b3e45);--tint:light-dark(#f5f5f2,#1f2227);--acc:light-dark(#b0122a,#ff7f8a);--blue:light-dark(#0b4f8a,#8cc4ff);--ok:light-dark(#1d6b3a,#73d39d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.sheet{max-width:880px;margin:28px auto 40px;background:var(--paper);padding:clamp(22px,5.5vw,68px) clamp(18px,6vw,76px);box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 28px rgba(0,0,0,.08)}
+@media(max-width:700px){.sheet{margin:0;box-shadow:none}}
+.run{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;font-style:italic;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:6px}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;letter-spacing:-.015em;margin:34px 0 10px;font-weight:700;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 6px;max-width:62ch}
+.meta{font-size:14px;color:var(--mute);margin:0}
+h2{font-size:25px;line-height:1.2;margin:48px 0 10px;font-weight:700;padding-top:14px;border-top:2px solid var(--ink);scroll-margin-top:12px}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;line-height:1.25;margin:30px 0 4px;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+h3 .ref{font-size:13.5px;font-weight:400;font-style:italic;color:var(--mute);margin-left:auto}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--blue)}
+.toc{columns:2 240px;column-gap:40px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);list-style:none}
+.toc li{break-inside:avoid;display:flex;gap:10px;padding:3px 0;font-size:15.5px}
+.toc li span{flex:none;width:1.6em;font-weight:700}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
+ol.top5{margin:6px 0 12px;padding-left:1.6em}ol.top5 li{margin:3px 0}
+.disp{border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin:12px 0;line-height:1.6;overflow-x:auto}
+.say{font-style:italic;margin:8px 0}.say::before{content:"Say it: ";font-style:normal;font-weight:600}
+.mlab{color:var(--acc);font-weight:600;font-size:15px;margin:12px 0 2px}
+.watch{list-style:none;margin:0 0 4px;padding:0}
+.watch li{position:relative;margin:2px 0;padding-left:1.7em}
+.watch li::before,.watch li::after{content:"";position:absolute;left:.3em;top:.78em;width:.85em;height:2px;border-radius:1px;background:var(--acc)}
+.watch li::before{transform:rotate(45deg)}.watch li::after{transform:rotate(-45deg)}
+.chk{margin:8px 0 0}
+.chk>p{margin:0}
+details.ans{margin:4px 0 0}
+details.ans summary{cursor:pointer;font-style:italic;color:var(--blue);min-height:32px;display:inline-flex;align-items:center}
+details.ans p{margin:2px 0 0;padding-left:14px;border-left:1px solid var(--rule)}
+.box{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:15px;cursor:pointer;min-height:44px;width:fit-content}
+.box input,.cl input{appearance:none;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:2px;margin:0;flex:none;display:grid;place-items:center;cursor:pointer;background:var(--paper)}
+.box input:checked::after,.cl input:checked::after{content:"✓";font-size:16px;line-height:1;color:var(--acc);font-weight:700}
+figure{margin:16px 0}
+figure>svg,figure>div>svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+figcaption b{color:var(--ink);font-weight:600}
+svg .k{stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round}
+svg .kt{stroke:var(--ink);fill:none;stroke-width:1;stroke-linecap:round;opacity:.75}
+svg .d{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 5}
+svg .a{stroke:var(--acc);fill:none;stroke-width:2.2;stroke-linecap:round}
+svg .af{fill:color-mix(in srgb,var(--acc) 10%,transparent);stroke:var(--acc);stroke-width:1.6}
+svg .r{stroke:var(--blue);fill:none;stroke-width:1.6}
+svg .pf{fill:var(--tint);stroke:var(--ink);stroke-width:1.4}
+svg .dot{fill:var(--ink)}svg .dotc{fill:var(--acc)}
+svg text{fill:var(--ink);font:17px Literata,Georgia,serif}
+svg .i{font-style:italic;font-family:'STIX Two Text','STIX Two Math','Times New Roman',serif;font-size:1.08em}
+mjx-container[display="true"]{margin:.35em 0!important;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+.disp mjx-container[display="true"]{margin:.15em 0!important}
+.disp p{margin:.2em 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 34px;margin:8px 0}
+.row .m{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.row .note{font-size:14.5px;font-style:italic;color:var(--mute);white-space:normal}
+mjx-container{color:inherit}
+svg text.c{fill:var(--acc)}svg text.bl{fill:var(--blue)}svg text.s{font-size:15px}
+.route{list-style:none;margin:18px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 0}
+@media(max-width:640px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.route li{position:relative;padding:30px 10px 0 0;font-size:14.5px;line-height:1.3}
+.route li::before{content:"";position:absolute;left:0;right:0;top:10px;border-top:2px solid var(--ink)}
+.route li i{position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font:700 11.5px/18px Literata,serif;text-align:center;font-style:normal}
+.route li.rv i{background:var(--ink);color:var(--paper)}
+.route a{color:var(--ink);text-decoration:none;font-weight:600}
+.ex{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);padding:14px 0 16px;margin:26px 0}
+.ex h3{margin:0 0 6px}
+.exg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:700px){.exg{grid-template-columns:minmax(0,1fr)}.exg figure{order:-1;max-width:420px}}
+.exg figure{margin:0}
+.blanks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 4px}
+.blanks label{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.blanks input,.olf input{font:16px Literata,Georgia,serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);width:6.5em;padding:6px 2px 2px;text-align:center;min-height:40px;border-radius:0}
+.blanks input:focus,.olf input:focus,.olf textarea:focus,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.blanks input.ok{border-bottom-color:var(--ok);color:var(--ok)}.blanks input.bad{border-bottom-color:var(--acc);color:var(--acc)}
+.u{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 14.5px Literata,Georgia,serif;color:var(--ink);background:var(--paper);border:1.2px solid var(--ink);border-radius:3px;padding:6px 14px;min-height:44px;cursor:pointer}
+button:hover{background:var(--tint)}
+button.pr{background:var(--ink);color:var(--paper)}
+.fb{font-style:italic;margin:10px 0 0;min-height:0}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--acc)}.fb.hint{color:var(--blue)}
+.fb b{font-style:normal}
+.tally{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.olf .seg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px;align-items:center}
+.olf .seg label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.olf .seg input{width:18px;height:18px;accent-color:var(--ink)}
+.olf>label{display:block;font-weight:600;margin:16px 0 2px}
+.olf>label small{display:block;font-weight:400;font-style:italic;color:var(--mute);font-size:14px}
+.olf textarea{width:100%;min-height:70px;font:16px/30px Literata,Georgia,serif;color:var(--ink);border:0;border-bottom:1px solid var(--rule);padding:0 2px;resize:vertical;background:repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px);background-attachment:local}
+.olf input[type=text]{width:100%;text-align:left}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:1.5px solid var(--ink);font-weight:600}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;width:4.5em}
+.tw{overflow-x:auto}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;border:1.5px solid var(--ink);padding:14px 18px;margin:12px 0}
+.clock .tm{font-size:clamp(44px,8vw,64px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em}
+.clock .tm.over{color:var(--acc)}
+.cl{list-style:none;padding:0;margin:8px 0}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:40px;cursor:pointer}
+.cl input{margin-top:3px}
+.end{margin-top:44px;padding-top:10px;border-top:1px solid var(--ink);font-size:13.5px;color:var(--mute);font-style:italic}
+@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;max-width:none}.acts,.fb,.tally,.box,.clock button{display:none}details.ans>p{display:block}h2{break-after:avoid}.ex,figure{break-inside:avoid}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global',displayAlign:'left',displayIndent:'0'},options:{enableMenu:false}};
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--acc)"/></marker>
+<marker id="m-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--ink)"/></marker>
+<marker id="m-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--blue)"/></marker>
+</defs></svg>
+
+<article class="sheet">
+  <div class="run"><span>62090 Technology and Manufacturing · Lecturer: Anh Nguyen</span><span>Mechanics of Forces · exam preparation</span></div>
+  <h1>Preparing for the oral exam in Statics</h1>
+  <ol class="toc">
+    <li><span>1</span><a href="#exam">The oral exam</a></li>
+    <li><span>2</span><a href="#conventions">Conventions used in this course</a></li>
+    <li><span>3</span><a href="#summary">Summary of Statics 1–6</a></li>
+    <li><span>4</span><a href="#practice">Practice problems</a></li>
+    <li><span>5</span><a href="#outline">Writing your own outline</a></li>
+    <li><span>6</span><a href="#rehearse">Rehearsing seven minutes</a></li>
+  </ol>
+
+  <h2 id="exam"><span class="n">1</span>The oral exam</h2>
+  <p>The emphasis is on <em>explaining</em>: your approach, the principles and formulas, the physical quantities and their units, and whether your results are realistic. An exact number matters less than a clear method. Every mechanics question shows a structure in equilibrium, and you should touch on some of these five topics:</p>
+  <ol class="top5" id="top5"></ol>
+
+  <h2 id="conventions"><span class="n">2</span>Conventions used in this course</h2>
+  <div class="exg">
+    <div>
+      <p>Fix the sign convention before writing any equation, and say it out loud at the start of the exam. Unknown reactions are drawn in their positive direction and unknown member forces as tension; a negative answer then simply means the force acts the other way.</p>
+      
+      <p class="say">I measure every angle from the positive x-axis, counterclockwise, so cos and sin give me the signs. Moments are positive counterclockwise.</p>
+    </div>
+    <figure id="fig-conv"></figure>
+  </div>
+  <div class="disp"><div class="row"><span class="m">\(\displaystyle \overset{+}{\rightarrow}\ \textstyle\sum F_x = 0\)</span><span class="m">\(\displaystyle +\!\uparrow\ \textstyle\sum F_y = 0\)</span><span class="m">\(\displaystyle +\!\curvearrowleft\ \textstyle\sum M_O = 0\)</span></div>
+<div class="row"><span class="m">\(\displaystyle F_x = F\cos\theta\)</span><span class="m">\(\displaystyle F_y = F\sin\theta\)<span class="note">\(\theta\) counterclockwise from \(+x\)</span></span></div>
+<div class="row"><span class="m">\(\displaystyle F_x = F\,\frac{a}{c}\)</span><span class="m">\(\displaystyle F_y = F\,\frac{b}{c}\)<span class="note">slope triangle \(a : b : c\), sign from the quadrant</span></span></div></div>
+
+  <h2 id="summary"><span class="n">3</span>Summary of Statics 1–6</h2>
+  <p>The whole course follows one line: a load acts on a structure, equilibrium gives the forces, a cut gives the internal loadings, and these become stresses and deformations. Each exam question travels part of this line. Tick a topic when you can explain it at the board without notes.</p>
+  <ol class="route" id="route"></ol>
+  <p class="meta" style="margin-bottom:0"><b style="color:var(--ink)">Figure 1.</b> The course as one line, from load to possible failure. Filled circles are the topics you have ticked.</p>
+  <div id="topics"></div>
+
+  <h2 id="practice"><span class="n">4</span>Practice problems</h2>
+  <p>These problems train the core skills. The numbers and directions change each time you press <em>New numbers</em>, so you can repeat them as often as you like. Before you write an answer, explain the steps aloud as if you were at the blackboard. Answers within about 2 % are accepted.</p>
+  <div id="drills"></div>
+
+  <h2 id="outline"><span class="n">5</span>Writing your own outline</h2>
+  <p>You may bring one A4 outline for each exam question. Write it yourself, in keywords and small sketches, under the headings below; they follow the five exam topics. The outline is a support for your memory, not a script, so keep sentences short. Your text is saved in this browser and can be copied into your own document.</p>
+  <form class="olf" id="olf" autocomplete="off"></form>
+
+  <h2 id="rehearse"><span class="n">6</span>Rehearsing seven minutes</h2>
+  <p>Choose a course example, stand at a board or a sheet of paper, start the clock and present it as if it were your exam question. Then go through the checklist honestly.</p>
+  <div class="clock"><div><div class="tm" id="tm">7:00</div></div><div style="flex:1 1 260px"><p style="margin:0 0 4px"><b>Example:</b> <span id="exname"></span></p><div class="acts" style="margin-top:6px"><button type="button" class="pr" id="trun">Start</button><button type="button" id="trst">Reset</button><button type="button" id="tex">Another example</button></div></div></div>
+  <div class="tw"><table><thead><tr><th>Time</th><th>What you cover</th></tr></thead><tbody>
+    <tr><td class="t">0:00</td><td>The body you isolate, its supports and reactions, and the weight. Draw the free-body diagram while you talk.</td></tr>
+    <tr><td class="t">1:00</td><td>The sign convention and the components: θ from +x, or a slope triangle with the quadrant sign.</td></tr>
+    <tr><td class="t">2:30</td><td>The moment point and the arms. Why this point, and which unknowns drop out?</td></tr>
+    <tr><td class="t">3:30</td><td>Solve and check. Give results with units and say what a minus sign means.</td></tr>
+    <tr><td class="t">5:00</td><td>Inside the members: N, V, M and the stress type in each part, including bolts, pins and screws.</td></tr>
+    <tr><td class="t">6:15</td><td>Is it realistic? Compare with something familiar.</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:16px"><b>Afterwards, did you cover …</b></p>
+  <ul class="cl" id="cl"></ul>
+
+  <p class="end">Ticks, scores and outlines are saved in this browser only. When printed, the practice controls are left out.</p>
+</article>
+
+<script>
+{
+const R=String.raw;
+const K='statics-prep-v2';
+let S={rv:{},sc:{},ol:{},olq:0};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const TS=el=>{try{if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}}catch(e){}};
+
+const TOP5=['how the free-body diagram is used to find the force and moment equilibria;','how the forces are resolved into components;','how the moment arm of a force is found;','which types of stress occur in the different members (remember screws, bolts, etc.);','how large the forces and moments are.'];
+$('top5').innerHTML=TOP5.map(t=>`<li>${t}</li>`).join('');
+
+/* ---------- ink drawing helpers ---------- */
+const I=s=>`<tspan class="i">${s}</tspan>`;
+const L=(x1,y1,x2,y2,c='k')=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const AR=(x1,y1,x2,y2,c='a')=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#m-${c==='a'?'a':c==='r'?'r':'k'})"/>`;
+const T=(x,y,s,c='',o='')=>`<text class="${c}" x="${x}" y="${y}" ${o}>${s}</text>`;
+const ARC=(d,c='a')=>`<path class="${c}" d="${d}" style="stroke-width:1.4"/>`;
+const SV=(vb,b,l)=>`<svg viewBox="${vb}" role="img" aria-label="${l}">${b}</svg>`;
+function arcD(cx,cy,Rr,a0,a1){if(a1<a0){const t=a0;a0=a1;a1=t}const p=a=>[cx+Rr*Math.cos(a*Math.PI/180),cy-Rr*Math.sin(a*Math.PI/180)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0.toFixed(1)},${y0.toFixed(1)} A${Rr},${Rr} 0 ${a1-a0>180?1:0} 0 ${x1.toFixed(1)},${y1.toFixed(1)}`}
+const rd=v=>Math.abs(v)>=100?Math.round(v*10)/10:Math.round(v*100)/100;
+const fmt=v=>String(rd(v)).replace('-','−');   // for svg and inputs
+const t=v=>String(rd(v));                        // for TeX (TeX draws a proper minus)
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const num=x=>parseFloat(String(x).replace(',','.').replace('−','-').trim());
+const near=(v,a)=>Math.abs(v-a)<=Math.max(Math.abs(a)*0.02,0.06);
+
+$('fig-conv').innerHTML=SV('0 0 320 230',
+  AR(60,170,270,170,'k')+AR(60,170,60,20,'k')+T(274,175,'+'+I('x'))+T(46,14,'+'+I('y'))+
+  AR(60,170,60+110*Math.cos(Math.PI/6),170-110*Math.sin(Math.PI/6),'a')+T(172,100,I('F'),'c')+
+  ARC(arcD(60,170,42,0,30))+T(108,160,I('θ'),'c')+
+  `<path class="r" d="M220,62 A20,20 0 1 0 236,44" marker-end="url(#m-r)"/>`+T(268,72,'+'+I('M'),'bl'),
+ 'Axes with the angle theta measured counterclockwise from positive x, and the positive moment direction')+
+ R`<figcaption><b>Figure 0.</b> Axes, the angle \(\theta\) measured from \(+x\), and the positive sense of a moment \(+M\).</figcaption>`;
+
+/* ---------- topics (f: lines; a line starting with \[ is displayed, others are text) ---------- */
+const TP=[
+{id:'forces',t:'Forces and components',lec:'Statics 1–2 · Compendium 1.1–1.3',sub:'Forces and components',
+ idea:R`A force is a vector: a magnitude in newtons and a direction. Resolve every force into \(x\) and \(y\) components, add the components, and rebuild the resultant from the sums.`,
+ f:[[R`F_x = F\cos\theta`,[R`F_y = F\sin\theta`,R`\(\theta\) counterclockwise from \(+x\)`]],
+    [R`F_R = \sqrt{F_{Rx}^2 + F_{Ry}^2}`,[R`\theta = \tan^{-1}\frac{F_{Ry}}{F_{Rx}}`,'then check the quadrant']]],
+ say:'I give each force one angle from the positive x-axis, so the signs of the components come from cos and sin.',
+ mis:['Taking the angle from the nearest axis and then guessing the sign.',R`Forgetting that \(\tan^{-1}\) only returns angles in quadrants I and IV.`],
+ q:R`A 200 N force points 30° below the horizontal, to the left. What are \(\theta\), \(F_x\) and \(F_y\)?`,
+ a:R`\(\theta = 180^\circ + 30^\circ = 210^\circ\), so \(F_x = 200\cos 210^\circ = -173\ \mathrm{N}\) and \(F_y = 200\sin 210^\circ = -100\ \mathrm{N}\).`},
+{id:'fbd',t:'Free-body diagram and particles',lec:'Statics 2',sub:'Free-body diagram',
+ idea:'Cut the body free from everything it touches, replace each contact by the force it exerts, and draw only the forces acting <em>on</em> the body. If all the forces pass through one point, the body is a particle and has two equilibrium equations.',
+ f:[[R`\overset{+}{\rightarrow}\ \textstyle\sum F_x = 0`,R`+\!\uparrow\ \textstyle\sum F_y = 0`],
+    R`\(\sum \vec F = \vec 0\) gives \(\vec a = \vec 0\), so the velocity is constant, not necessarily zero.`],
+ say:'I isolate the ring, replace each cable by its tension, which can only pull, and I state whether the weight is included.',
+ mis:['Drawing forces that the body exerts on other bodies.','Forgetting the weight, or not saying that it is neglected.','Drawing two bodies in one diagram: draw one free-body diagram per subsystem.'],
+ q:'A monitor stands on a table. Which forces belong on the monitor’s free-body diagram?',a:'Its weight, from the Earth, and the normal force from the table. The force the monitor exerts on the table belongs on the table’s diagram.'},
+{id:'sup',t:'Supports and reactions',lec:'Statics 2–3 · slide appendix',sub:'Supports and reactions',
+ idea:'A support gives a reaction in every direction in which it prevents movement. Count the unknowns before writing equations: a rigid body in a plane has three equations.',
+ f:[R`Roller: one force normal to the surface &nbsp;·&nbsp; Pin: \(F_x,\ F_y\) &nbsp;·&nbsp; Fixed: \(F_x,\ F_y,\ M\)`,'Cable or rope: one tension along the cable &nbsp;·&nbsp; Smooth contact: one normal force'],
+ say:'A fixed support prevents translation and rotation, so it gives two forces and a couple.',
+ mis:['Giving a pin a moment reaction.','Drawing a cable force that pushes.'],
+ q:'How many unknown reactions does a beam have with a pin at one end and a roller at the other?',a:'Three: two at the pin and one at the roller. With three equations the beam is statically determinate.'},
+{id:'mom',t:'Moment of a force',lec:'Statics 3–4',sub:'Moment of a force',
+ idea:'A moment is the turning effect of a force about a point: the force times its <em>perpendicular</em> distance to that point. A force whose line of action passes through the point has no moment about it.',
+ f:[[R`M_O = F\,d`,R`d = r\sin\phi`,[R`\vec M_O = \vec r \times \vec F`,'vector form']],
+    'Varignon: the moment of a force equals the sum of the moments of its components.',
+    R`Positive counterclockwise; unit \(\mathrm{N\cdot m}\) (not the same as work, though the unit is the same).`],
+ say:'The arm is the perpendicular distance to the line of action, so I split the force into components and give each one its own arm.',
+ mis:['Using the distance to the point of application instead of the perpendicular arm.','Sign errors: a downward force to the right of the point turns clockwise, so it is negative.'],
+ q:'A 50 N force acts perpendicular to a 0.4 m lever. What is its moment about the pivot? And if the force acts along the lever?',
+ a:R`\(M = 50 \times 0.4 = 20\ \mathrm{N\cdot m}\). Along the lever the line of action passes through the pivot, so the moment is 0.`},
+{id:'eq',t:'Equilibrium of a rigid body',lec:'Statics 3–4 · Examples 1-1 and 1-2',sub:'Rigid-body equilibrium',
+ idea:'A rigid body is in equilibrium when the resultant force is zero and the moment about every point is zero. Take moments about a point where unknown forces act, so that they drop out.',
+ f:[[R`\overset{+}{\rightarrow}\ \textstyle\sum F_x = 0`,R`+\!\uparrow\ \textstyle\sum F_y = 0`,R`+\!\curvearrowleft\ \textstyle\sum M_O = 0`],
+    'Sketch → free-body diagram → axes and positive directions → components → moments → solve → check'],
+ say:'I take moments about A, because two of the unknowns act there and drop out of the equation.',
+ mis:['Choosing a moment point where no unknowns act, and so solving three equations at once.','Not checking with a second moment point.'],
+ q:'Why is a moment equation about a second point a good check?',a:'The moment about any point must also be zero. If it is not, there is a sign or an arm mistake somewhere.'},
+{id:'mem',t:'Two-force members and distributed loads',lec:'Statics 3',sub:'Two-force members, distributed loads',
+ idea:'A member pinned at both ends, with no load between the pins and its weight neglected, carries equal and opposite forces along its own axis. A distributed load is replaced by one equivalent force.',
+ f:[R`Two-force member: \(\vec F_A = -\vec F_B\), on the same line of action.`,
+    [[R`F_R = \int_0^L w(x)\,\mathrm{d}x`,'area'],[R`\bar x = \frac{\int_0^L x\,w(x)\,\mathrm{d}x}{F_R}`,'centroid']],
+    R`Uniform: \(F_R = wL\) at \(\tfrac{L}{2}\) &nbsp;·&nbsp; Triangle: \(F_R = \tfrac12 w_0 L\) at \(\tfrac{L}{3}\) from the tall end`],
+ say:'The load is a force per metre, so first I replace it by its area, acting at the centroid.',
+ mis:[R`Using \(w_0 L\) for a triangular load.`,'Placing the resultant of a triangular load at mid-span.'],
+ q:'A uniform load of 2 kN/m acts over 3 m. What is the equivalent force and where does it act?',
+ a:R`\(F_R = 2 \times 3 = 6\ \mathrm{kN}\), acting at the middle of the 3 m, 1.5 m from where the load starts.`},
+{id:'tr',t:'Trusses and the method of joints',lec:'Statics 4–5',sub:'Trusses',
+ idea:'First treat the whole truss as one rigid body to find the support reactions. Then treat each pin joint as a particle and solve the joints one at a time.',
+ f:['Assume tension: each member force points away from the joint.',R`Each joint: \(\sum F_x = 0,\ \sum F_y = 0\); start where at most two unknowns meet.`,'A negative result means compression.'],
+ say:'I assume every member is in tension; a minus sign tells me that the member is in compression.',
+ mis:['Starting at a joint with three unknowns.','Losing track of which way “away from the joint” points at the other end of a member.'],
+ q:'A member force comes out as −12 kN. What does that mean, and what extra check does the member need?',a:'The member is in compression, 12 kN. A compressed member must also be checked for buckling.'},
+{id:'sec',t:'Internal loadings by the method of sections',lec:'Statics 5 · Example 1-10',sub:'Internal loadings',
+ idea:R`Equilibrium of the whole member gives the support reactions but not what happens inside it. An imaginary cut exposes the internal normal force \(N\), shear force \(V\) and bending moment \(M\).`,
+ f:['1&nbsp; Find the reactions from the whole member, if needed. &nbsp;2&nbsp; Cut at the point of interest.',R`3&nbsp; Keep the simpler piece and add \(N\), \(V\) and \(M\) in their positive senses.`,R`4&nbsp; Apply \(\sum F_x = 0\), \(\sum F_y = 0\) and \(\sum M = 0\) about the cut. &nbsp;5&nbsp; A minus sign means the opposite direction.`],
+ say:'I keep the piece with the fewest loads that does not touch a support, so I don’t need the reactions.',
+ mis:['Replacing a distributed load by its resultant before making the cut.',R`Forgetting that the two faces of the cut carry equal and opposite \(N\), \(V\) and \(M\).`],
+ q:'Which piece do you keep after the cut?',a:'The piece with the fewest loads, preferably one that does not touch a support. The other piece can serve as a check.'},
+{id:'str',t:'Stresses',lec:'Statics 6 · Compendium chapter 2',sub:'Stresses',
+ idea:'A stress is an internal force divided by the area that carries it. For each part of a structure (members, ropes, bolts, pins, screws and contact surfaces) name the type of stress.',
+ f:[[[R`\sigma = \frac{N}{A}`,'tension, compression'],[R`\sigma_b = \frac{F}{A_\text{contact}} = \frac{F}{d\,t}`,'bearing at a bolt']],
+    [[R`\tau = \frac{V}{A}`,'single shear'],[R`\tau = \frac{V}{2A}`,'double shear']],
+    [[R`A \ge \frac{F}{\sigma_\text{allow}}`,'sizing'],R`1\ \mathrm{MPa} = 1\ \mathrm{N/mm^2}`]],
+ say:'The bolt is in single shear, so one cross-section carries the whole force.',
+ mis:['Dividing kN by mm² and calling the result MPa: a factor of 1000 out.','Forgetting bearing and tear-out at the holes.'],
+ q:'A 10 kN force acts on a Ø10 mm bolt in double shear. What is the shear stress?',
+ a:R`\(A = \frac{\pi \cdot 10^2}{4} = 78.5\ \mathrm{mm^2}\), so \(\tau = \frac{10\,000}{2 \times 78.5} = 63.7\ \mathrm{MPa}\).`},
+{id:'def',t:'Strain, deformation and bending',lec:'Statics 6 · chapters 3 and 7, briefly',sub:'Strain and bending',
+ idea:'A load causes internal forces, these cause stress, stress causes strain and possibly failure. In the elastic range stress and strain are proportional. In bending, the material furthest from the neutral axis does the most work.',
+ f:[[R`\sigma = E\,\varepsilon`,R`\varepsilon = \frac{\delta}{L}`,R`\delta = \varepsilon L`,[R`E \approx 200\ \mathrm{GPa}`,'steel']],'Bending: tension on one side, compression on the other; the shape of the cross-section matters.'],
+ say:'At 100 MPa in steel the strain is 0.05 %, so a one-metre bar stretches about half a millimetre.',
+ mis:['Mixing GPa and MPa without converting.'],
+ q:R`A 1 m steel bar with \(E = 200\ \mathrm{GPa}\) carries 100 MPa. How much does it stretch?`,
+ a:R`\(\varepsilon = \frac{100}{200\,000} = 5 \times 10^{-4}\), so \(\delta = 5 \times 10^{-4} \times 1000\ \mathrm{mm} = 0.5\ \mathrm{mm}\).`}
+];
+const route=()=>{$('route').innerHTML=TP.map((x,i)=>`<li class="${S.rv[x.id]?'rv':''}"><i>${i+1}</i><a href="#t-${x.id}">${x.sub}</a></li>`).join('')};
+route();
+const chunk=c=>Array.isArray(c)?`<span class="m">\\(\\displaystyle ${c[0]}\\)<span class="note">${c[1]}</span></span>`:`<span class="m">\\(\\displaystyle ${c}\\)</span>`;
+const line=l=>Array.isArray(l)?`<div class="row">${l.map(chunk).join('')}</div>`:`<p>${l}</p>`;
+$('topics').innerHTML=TP.map((x,i)=>`<section id="t-${x.id}"><h3>3.${i+1} &nbsp;${x.t}<span class="ref">${x.lec}</span></h3>
+ <p>${x.idea}</p><div class="disp">${x.f.map(line).join('')}</div><p class="say">${x.say}</p>
+ <p class="mlab">Common mistakes: don’t do this</p><ul class="watch">${x.mis.map(m=>`<li>${m}</li>`).join('')}</ul>
+ <div class="chk"><p><b>Check yourself.</b> ${x.q}</p><details class="ans"><summary>Answer</summary><p>${x.a}</p></details></div>
+ <label class="box" for="rv-${x.id}"><input type="checkbox" id="rv-${x.id}" data-rv="${x.id}" ${S.rv[x.id]?'checked':''}>I can explain this at the board without notes</label></section>`).join('');
+document.addEventListener('change',e=>{const c=e.target;if(c.dataset&&c.dataset.rv){S.rv[c.dataset.rv]=c.checked;save();route()}});
+
+/* ---------- drills ---------- */
+const quad=['ur','ul','dl','dr'];
+const qdesc=q=>`pointing ${q[0]==='u'?'up':'down'} and to the ${q[1]==='r'?'right':'left'}`;
+const DR={
+comp:{name:'Components of a force',gen(){const F=rnd([20,45,75,120,250,400,600,900]),k=rnd(['h','v','t']),q=rnd(quad);let th,desc,ref;
+  if(k==='h'){const p=rnd([15,20,30,37,45,53,60,75]);th={ur:p,ul:180-p,dl:180+p,dr:360-p}[q];desc=`A force of ${F} N acts ${p}° ${q[0]==='u'?'above':'below'} the horizontal, ${qdesc(q)}.`;ref={k,p}}
+  if(k==='v'){const p=rnd([10,15,20,30,40,60]);th={ur:90-p,ul:90+p,dl:270-p,dr:270+p}[q];desc=`A force of ${F} N acts ${p}° from the vertical, ${qdesc(q)}.`;ref={k,p}}
+  if(k==='t'){const [a,b,c]=rnd([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17]]);const bs=Math.atan2(b,a)*180/Math.PI;th={ur:bs,ul:180-bs,dl:180+bs,dr:360-bs}[q];desc=`A force of ${F} N acts along a slope triangle with horizontal : vertical : hypotenuse = ${a} : ${b} : ${c}, ${qdesc(q)}.`;ref={k,a,b,c}}
+  const r=th*Math.PI/180;return {F,th,desc,ref,ans:[th,F*Math.cos(r),F*Math.sin(r)]}},
+ text:d=>d.desc+R` Give its angle \(\theta\), measured counterclockwise from \(+x\), and its components.`,
+ fields:()=>[[R`\(\theta\)`,'°',1],[R`\(F_x\)`,'N'],[R`\(F_y\)`,'N']],
+ hint:()=>R`Which quadrant does the force point into? For a slope triangle use \(F\,\frac{a}{c}\) and \(F\,\frac{b}{c}\) and take the signs from the quadrant.`,
+ why:d=>R`\(\theta = ${t(d.th)}^\circ\), so \(F_x = ${d.F}\cos ${t(d.th)}^\circ = ${t(d.ans[1])}\ \mathrm{N}\) and \(F_y = ${d.F}\sin ${t(d.th)}^\circ = ${t(d.ans[2])}\ \mathrm{N}\).`,
+ svg(d,shown){const c=150,Rr=105,r=d.th*Math.PI/180,x=c+Rr*Math.cos(r),y=c-Rr*Math.sin(r);let s=L(30,c,270,c,'kt')+L(c,270,c,30,'kt')+T(274,c+5,'+'+I('x'),'s')+T(c+6,30,'+'+I('y'),'s');const f=d.ref;
+  if(f.k!=='t'){const ref=f.k==='h'?(Math.cos(r)>0?0:180):(Math.sin(r)>0?90:270);s+=f.k==='h'?L(c,c,c+(Math.cos(r)>0?120:-120),c,'d'):L(c,c,c,c-(Math.sin(r)>0?120:-120),'d');s+=ARC(arcD(c,c,46,ref,d.th),'k');const dd=((d.th-ref+540)%360)-180,ma=(ref-Math.sign(dd)*14)*Math.PI/180;s+=T(c+64*Math.cos(ma),c-64*Math.sin(ma)+6,f.p+'°','','text-anchor="middle"')}
+  else{const mx=(c+x)/2,my=(c+y)/2,vx=mx-x,vy=my-c,n=Math.hypot(vx,vy)||1;s+=L(c,c,x,c,'d')+L(x,c,x,y,'d')+T(mx,c+(y<c?20:-8),f.a,'','text-anchor="middle"')+T(x+(x>c?8:-8),my+6,f.b,'',`text-anchor="${x>c?'start':'end'}"`)+T(mx+18*vx/n,my+18*vy/n+6,f.c,'','text-anchor="middle"')}
+  s+=AR(c,c,x,y,'a');if(shown)s+=ARC(arcD(c,c,24,0,d.th),'r')+T(16,284,I('θ')+' = '+fmt(d.th)+'°','bl');return SV('0 0 300 300',s,'Direction of the force')}},
+mom:{name:'Moment about a point',gen(){const pts=[-3,-2.5,-2,-1.5,-1,1,1.5,2,2.5,3];const x=rnd(pts),y=rnd(pts.concat([0,0])),F=rnd([20,40,50,80,100,150,200]),th=rnd([0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]);const r=th*Math.PI/180,fx=F*Math.cos(r),fy=F*Math.sin(r);return {x,y,F,th,ans:[fx,fy,x*fy-y*fx]}},
+ text:d=>R`A force of ${d.F} N at \(\theta = ${d.th}^\circ\) acts at the point \((${t(d.x)}\ \mathrm{m},\ ${t(d.y)}\ \mathrm{m})\) measured from \(O\). Find its components and its moment about \(O\), counterclockwise positive.`,
+ fields:()=>[[R`\(F_x\)`,'N'],[R`\(F_y\)`,'N'],[R`\(M_O\)`,'N·m']],
+ hint:()=>R`By Varignon, \(F_y\) has the arm \(x\) and \(F_x\) has the arm \(y\). Give each part the sign of the way it turns about \(O\); together this is \(M_O = x\,F_y - y\,F_x\).`,
+ why:d=>R`\(F_x = ${t(d.ans[0])}\ \mathrm{N}\) and \(F_y = ${t(d.ans[1])}\ \mathrm{N}\), so \(M_O = (${t(d.x)})(${t(d.ans[1])}) - (${t(d.y)})(${t(d.ans[0])}) = ${t(d.ans[2])}\ \mathrm{N\cdot m}\), `+(d.ans[2]>0.01?'counterclockwise.':d.ans[2]<-0.01?'clockwise.':'zero because the line of action passes through O.'),
+ svg(d){const c=170,k=32,px=c+k*d.x,py=c-k*d.y,r=d.th*Math.PI/180,sx=d.x>0?1:-1;let s=L(20,c,320,c,'kt')+L(c,320,c,20,'kt')+T(324,c+5,I('x'))+T(c+6,22,I('y'));
+  s+=`<circle class="dot" cx="${c}" cy="${c}" r="3.5"/>`+T(c-sx*16,c+(d.y>0?24:-10),I('O'),'','text-anchor="middle"');
+  s+=L(c,py,px,py,'d')+T((c+px)/2,py+(d.y>0?-9:22),I('x')+' = '+fmt(d.x)+' m','','text-anchor="middle"');
+  const ys=Math.cos(r)*sx>0.3?-sx:sx;if(d.y!==0)s+=L(px,py,px,c,'d')+T(px+ys*10,(c+py)/2+5,I('y')+' = '+fmt(d.y)+' m','',`text-anchor="${ys>0?'start':'end'}"`);
+  s+=`<circle class="dotc" cx="${px}" cy="${py}" r="3.5"/>`+AR(px,py,px+52*Math.cos(r),py-52*Math.sin(r),'a');return SV('-30 0 400 340',s,'Force acting at a point measured from O')}},
+dist:{name:'Equivalent force of a distributed load',gen(){const L0=rnd([2,3,4,5,6]),w=rnd([2,3,4,5,6,8]),a=rnd([0,0,1,2]),b=rnd([0,1]),sh=rnd(['u','up','dn']);const FR=sh==='u'?w*L0:w*L0/2,xb=a+(sh==='u'?L0/2:sh==='up'?2*L0/3:L0/3);return {L0,w,a,b,sh,ans:[FR,xb]}},
+ text:d=>'A '+(d.sh==='u'?R`uniform load \(w = ${d.w}\ \mathrm{kN/m}\)`:R`triangular load rising from 0 to \(w_0 = ${d.w}\ \mathrm{kN/m}\) `+(d.sh==='up'?'from left to right':'from right to left'))+R` acts over ${d.L0} m, starting ${d.a} m from \(A\). Find the equivalent force \(F_R\) and its distance \(\bar x\) from \(A\).`,
+ fields:()=>[[R`\(F_R\)`,'kN'],[R`\(\bar x\)`,'m from A']],
+ hint:()=>R`\(F_R\) is the area under the load diagram and \(\bar x\) is its centroid: \(\tfrac{L}{2}\) for a rectangle, \(\tfrac{L}{3}\) from the tall end of a triangle. Then add the distance from \(A\) to where the load starts.`,
+ why:d=>d.sh==='u'?R`\(F_R = ${d.w} \times ${d.L0} = ${t(d.ans[0])}\ \mathrm{kN}\), acting at \(\bar x = ${d.a} + \tfrac{${d.L0}}{2} = ${t(d.ans[1])}\ \mathrm{m}\) from \(A\).`
+   :R`\(F_R = \tfrac12 \times ${d.w} \times ${d.L0} = ${t(d.ans[0])}\ \mathrm{kN}\), acting at \(\bar x = ${d.a} + ${d.sh==='up'?'\\tfrac23':'\\tfrac13'} \times ${d.L0} = ${t(d.ans[1])}\ \mathrm{m}\) from \(A\).`,
+ svg(d){const T0=d.a+d.L0+d.b,x0=40,W=440,s=W/T0,y=150,X=v=>x0+v*s;let g=`<rect class="pf" x="${x0}" y="${y}" width="${W}" height="10"/>`;
+  g+=`<path class="k" d="M${x0},${y+10} l-11,20 h22z"/><path class="k" d="M${x0+W},${y+10} l-11,20 h22z"/>`+L(x0-18,y+34,x0+18,y+34)+L(x0+W-18,y+34,x0+W+18,y+34)+T(x0-4,y+56,I('A'));
+  const xa=X(d.a),xe=X(d.a+d.L0),H=70,hl=d.sh==='up'?0:H,hr=d.sh==='dn'?0:H;g+=`<polygon class="af" points="${xa},${y-2} ${xa},${y-2-hl} ${xe},${y-2-hr} ${xe},${y-2}"/>`;
+  for(let i=0;i<=6;i++){const xx=xa+(xe-xa)*i/6,hh=hl+(hr-hl)*i/6;if(hh>8)g+=AR(xx,y-2-hh,xx,y-4,'a').replace('class="a"','class="a" style="stroke-width:1.2"')}
+  g+=T(d.sh==='dn'?xa:xe,y-H-12,(d.sh==='u'?I('w'):I('w')+'<tspan class="i" baseline-shift="sub" font-size="12">0</tspan>')+' = '+d.w+' kN/m','c',`text-anchor="${d.sh==='dn'?'start':'end'}"`);
+  g+=L(xa,y+70,xe,y+70,'kt')+L(xa,y+64,xa,y+76,'kt')+L(xe,y+64,xe,y+76,'kt')+T((xa+xe)/2,y+92,d.L0+' m','s','text-anchor="middle"');if(d.a>0)g+=L(x0,y+70,xa,y+70,'d')+T((x0+xa)/2,y+92,d.a+' m','s','text-anchor="middle"');
+  return SV('0 0 520 250',g,'Beam with a distributed load')}},
+str:{name:'Stresses in members and bolts',gen(){const k=rnd(['ax','sh','sz','br']),d=rnd([10,12,16,20,24,30]);
+  if(k==='ax'){const N=rnd([5,10,20,25,40,60,80]);const A=Math.PI*d*d/4;return {k,N,d,ans:[A,N*1000/A]}}
+  if(k==='sh'){const V=rnd([5,8,10,15,20,30]),n=rnd([1,2]);const A=Math.PI*d*d/4;return {k,V,d,n,ans:[A,V*1000/(n*A)]}}
+  if(k==='sz'){const N=rnd([10,20,30,50,75,100]),sa=rnd([75,100,125,150]);const A=N*1000/sa;return {k,N,sa,ans:[A,Math.sqrt(4*A/Math.PI)]}}
+  const F=rnd([5,10,15,20,30]),th=rnd([6,8,10,12,15]);return {k,F,d,th,ans:[d*th,F*1000/(d*th)]}},
+ text:d=>({ax:R`A round bar of diameter \(d = ${d.d}\ \mathrm{mm}\) carries an axial force \(N = ${d.N}\ \mathrm{kN}\). Find its cross-sectional area and the normal stress.`,sh:R`A bolt of diameter \(d = ${d.d}\ \mathrm{mm}\) in ${d.n===1?'single':'double'} shear carries \(V = ${d.V}\ \mathrm{kN}\). Find the area of one cross-section and the shear stress.`,sz:R`A bar carries \(N = ${d.N}\ \mathrm{kN}\) in tension and the allowable stress is \(\sigma_\text{allow} = ${d.sa}\ \mathrm{MPa}\). Find the smallest area and the smallest diameter of a round bar.`,br:R`A bolt of diameter \(d = ${d.d}\ \mathrm{mm}\) presses on the side of a hole in a plate of thickness \(t = ${d.th}\ \mathrm{mm}\) with \(F = ${d.F}\ \mathrm{kN}\). Find the projected contact area and the bearing stress.`})[d.k],
+ fields:d=>({ax:[[R`\(A\)`,'mm²'],[R`\(\sigma\)`,'MPa']],sh:[[R`\(A\)`,'mm²'],[R`\(\tau\)`,'MPa']],sz:[[R`\(A_\text{min}\)`,'mm²'],[R`\(d_\text{min}\)`,'mm']],br:[[R`\(A = d\,t\)`,'mm²'],[R`\(\sigma_b\)`,'MPa']]})[d.k],
+ hint:d=>({ax:R`\(\sigma = \frac{N}{A}\) with \(A = \frac{\pi d^2}{4}\). Convert kN to N, because \(1\ \mathrm{MPa} = 1\ \mathrm{N/mm^2}\).`,sh:R`\(\tau = \frac{V}{n\,A}\), with \(n = 1\) in single shear and \(n = 2\) in double shear.`,sz:R`\(A \ge \frac{N}{\sigma_\text{allow}}\), then \(d = \sqrt{\frac{4A}{\pi}}\).`,br:R`The projected contact area is \(d\,t\), and \(\sigma_b = \frac{F}{d\,t}\).`})[d.k],
+ why:d=>({ax:R`\(A = \frac{\pi \cdot ${d.d}^2}{4} = ${t(d.ans[0])}\ \mathrm{mm^2}\) and \(\sigma = \frac{${d.N}\,000}{${t(d.ans[0])}} = ${t(d.ans[1])}\ \mathrm{MPa}\).`,sh:R`\(A = ${t(d.ans[0])}\ \mathrm{mm^2}\) and \(\tau = \frac{${d.V}\,000}{${d.n} \times ${t(d.ans[0])}} = ${t(d.ans[1])}\ \mathrm{MPa}\).`,sz:R`\(A \ge \frac{${d.N}\,000}{${d.sa}} = ${t(d.ans[0])}\ \mathrm{mm^2}\), so \(d \ge \sqrt{\frac{4 \times ${t(d.ans[0])}}{\pi}} = ${t(d.ans[1])}\ \mathrm{mm}\).`,br:R`\(A = ${d.d} \times ${d.th} = ${d.ans[0]}\ \mathrm{mm^2}\) and \(\sigma_b = \frac{${d.F}\,000}{${d.ans[0]}} = ${t(d.ans[1])}\ \mathrm{MPa}\).`})[d.k],
+ svg(d){let g='';const P=(x,y,w,h)=>`<rect class="pf" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  if(d.k==='ax'||d.k==='sz'){g+=P(130,100,260,40)+AR(128,120,50,120)+AR(392,120,470,120)+T(48,104,I('N')+' = '+d.N+' kN','c')+T(472,104,I('N'),'c','text-anchor="end"')+T(260,176,d.k==='ax'?I('d')+' = '+d.d+' mm':I('σ')+' ≤ '+d.sa+' MPa','','text-anchor="middle"')}
+  if(d.k==='sh'){const n=d.n;g+=P(90,80,250,24)+P(180,108,250,24)+(n===2?P(90,136,250,24):'')+`<rect class="pf" x="246" y="68" width="24" height="${n===2?104:76}" style="stroke:var(--acc)"/>`+AR(88,92,30,92)+AR(432,120,490,120)+(n===2?AR(88,148,30,148):'')+L(232,106,284,106,'d')+(n===2?L(232,134,284,134,'d'):'')+T(470,108,I('V'),'c')+T(260,206,(n===1?'single':'double')+' shear, '+I('d')+' = '+d.d+' mm','','text-anchor="middle"')}
+  if(d.k==='br'){g+=P(110,100,300,40)+`<circle class="pf" cx="260" cy="120" r="14" style="stroke:var(--acc)"/>`+AR(330,120,278,120)+T(336,112,I('F')+' = '+d.F+' kN','c')+L(424,100,424,140,'kt')+T(430,126,I('t')+' = '+d.th+' mm','s')+T(260,176,I('d')+' = '+d.d+' mm','','text-anchor="middle"')}
+  return SV('0 0 520 230',g,'Sketch of the stressed part')}}
+};
+const DK=Object.keys(DR),DS={};
+function exHTML(k,n){const dr=DR[k],st=DS[k],d=st.d,sc=S.sc[k]||{n:0,ok:0};
+ return `<h3>Exercise 4.${n} &nbsp;${dr.name}</h3><div class="exg"><div><p>${dr.text(d)}</p>
+  <div class="blanks">${dr.fields(d).map((f,j)=>`<label for="${k}-f${j}"><span>${f[0]} =</span><input type="text" id="${k}-f${j}" inputmode="decimal" autocomplete="off"> <span class="u">${f[1]}</span></label>`).join('')}</div>
+  <div class="acts"><button type="button" class="pr" data-k="${k}" data-a="check">Check</button><button type="button" data-k="${k}" data-a="hint">Hint</button><button type="button" data-k="${k}" data-a="show">Answer</button><button type="button" data-k="${k}" data-a="new">New numbers</button></div>
+  <p class="fb" id="${k}-fb"></p><p class="tally" id="${k}-tl">${sc.n?`So far: ${sc.ok} of ${sc.n} correct.`:'Not attempted yet.'}</p></div>
+  <figure><div id="${k}-svg">${dr.svg(d,st.shown)}</div><figcaption><b>Figure 4.${n}.</b> ${n===1?'Direction of the force; the dashed line is the reference.':n===2?R`Point of application measured from \(O\).`:n===3?'Simply supported beam with the load diagram.':'The part that carries the stress.'}</figcaption></figure></div>`}
+function exRender(k){const el=$('ex-'+k);el.innerHTML=exHTML(k,DK.indexOf(k)+1);TS(el)}
+$('drills').innerHTML=DK.map(k=>{DS[k]={d:DR[k].gen(),shown:false};return `<section class="ex" id="ex-${k}"></section>`}).join('');
+DK.forEach(k=>{$('ex-'+k).innerHTML=exHTML(k,DK.indexOf(k)+1)});
+function setFb(k,cls,h){const e=$(k+'-fb');e.className='fb '+cls;e.innerHTML=h;TS(e)}
+function tally(k){const sc=S.sc[k];$(k+'-tl').textContent=`So far: ${sc.ok} of ${sc.n} correct.`}
+function count(k,ok){const st=DS[k];if(st.counted)return;const sc=S.sc[k]||(S.sc[k]={n:0,ok:0});sc.n++;if(ok)sc.ok++;st.counted=1;save();tally(k)}
+$('drills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,a=b.dataset.a,dr=DR[k],st=DS[k];
+ if(a==='check'){let ok=true;dr.fields(st.d).forEach((f,j)=>{const el=$(`${k}-f${j}`),v=num(el.value),an=st.d.ans[j];let g;if(f[2]){const tt=((v%360)+360)%360;g=!isNaN(v)&&(Math.abs(tt-an)<=0.6||Math.abs(tt-an)>=359.4)}else g=!isNaN(v)&&near(v,an);el.classList.toggle('ok',g);el.classList.toggle('bad',!g);if(!g)ok=false});
+  count(k,ok);setFb(k,ok?'ok':'bad',ok?'<b>Correct.</b> '+dr.why(st.d):'<b>Not yet.</b> Look again at the underlined answers in red: the quadrant, the signs and the units.')}
+ if(a==='hint')setFb(k,'hint','<b>Hint.</b> '+dr.hint(st.d));
+ if(a==='show'){st.shown=true;count(k,false);dr.fields(st.d).forEach((f,j)=>{const el=$(`${k}-f${j}`);el.value=fmt(st.d.ans[j]).replace('−','-');el.classList.remove('bad')});$(k+'-svg').innerHTML=dr.svg(st.d,true);setFb(k,'hint','<b>Answer.</b> '+dr.why(st.d))}
+ if(a==='new'){DS[k]={d:dr.gen(),shown:false};exRender(k);$(`${k}-f0`).focus()}
+});
+$('drills').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const k=e.target.id.split('-')[0];$('ex-'+k).querySelector('[data-a=check]').click()}});
+
+/* ---------- outline ---------- */
+const OLF=[['body','1  The body or bodies I isolate, and the supports','Which body? A rigid body or a particle? Which supports and reactions? Is the weight included or neglected?'],['comp','2  Components',R`The angles \(\theta\) from \(+x\), or a slope triangle with the quadrant sign.`],['arm','3  Moment arm and moment point','Which point, and why? The perpendicular distances, or why no moment equation is needed.'],['eq','4  Equations and results, with units',R`\(\overset{+}{\rightarrow}\sum F_x = 0\), \(+\!\uparrow\sum F_y = 0\), \(+\!\curvearrowleft\sum M = 0\), a check, and the internal loadings if asked.`],['str','5  Stress types in each part','Members, ropes, bolts, pins, screws and contact surfaces: tension, compression, bearing, single or double shear, bending.'],['real','6  Is it realistic?','A comparison with something familiar: a weight in kilograms, an ordinary bolt, a typical material strength.'],['say','Phrases I want to say','Short sentences in your own words, not answers to read aloud.']];
+function olRender(){const q=S.olq,o=S.ol[q]||{};const f=$('olf');f.innerHTML=`<div class="seg" role="radiogroup" aria-label="Exam question">Outline for exam question ${[0,1,2,3].map(i=>`<label for="olq${i}"><input type="radio" name="olq" id="olq${i}" value="${i}" ${i===q?'checked':''}>${i+1}</label>`).join('')}</div>
+ <label for="ol-title">Title<small>Your own short name for the question.</small></label><input type="text" id="ol-title" data-ol="title" value="${esc(o.title||'')}">
+ ${OLF.map(([k,tt,h])=>`<label for="ol-${k}">${tt}<small>${h}</small></label><textarea id="ol-${k}" data-ol="${k}" rows="3">${esc(o[k]||'')}</textarea>`).join('')}
+ <div class="acts"><button type="button" class="pr" id="olcopy">Copy as text</button><button type="button" id="olclr">Clear this outline</button></div><p class="fb" id="olmsg"></p><textarea id="olout" style="display:none;margin-top:8px" rows="8" readonly aria-label="Outline as text"></textarea>`;TS(f)}
+olRender();
+const olText=q=>{const o=S.ol[q]||{};return `Question ${q+1}: ${o.title||''}\n\n`+OLF.map(([k,tt])=>`${tt}\n${o[k]||'-'}`).join('\n\n')};
+$('olf').addEventListener('submit',e=>e.preventDefault());
+$('olf').addEventListener('input',e=>{const c=e.target;if(c.dataset.ol){(S.ol[S.olq]||(S.ol[S.olq]={}))[c.dataset.ol]=c.value;save()}});
+$('olf').addEventListener('change',e=>{if(e.target.name==='olq'){S.olq=+e.target.value;save();olRender()}});
+$('olf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='olclr'){S.ol[S.olq]={};save();olRender()}
+ if(b.id==='olcopy'){const tx=olText(S.olq),out=$('olout'),m=$('olmsg');const fall=()=>{out.style.display='block';out.value=tx;out.select();m.className='fb hint';m.textContent='Copying is not available here, so the text is selected below: press Ctrl or Cmd + C.'};try{navigator.clipboard.writeText(tx).then(()=>{m.className='fb ok';m.textContent='Copied. Paste it into your own document and add your sketch.'},fall)}catch(err){fall()}}});
+
+/* ---------- rehearsal ---------- */
+const EX=['the traffic light hanging from two cables (Statics 2)','the engine hoist ring, Problem 1-2 (Statics 3)','Example 1-1, a bar held by a cable (Statics 3)','Example 1-2, a beam with and without its own weight (Statics 3)','the roof truss with a horizontal load (Statics 4)','Example 1-3, the bridge truss with a car (Statics 4)','Example 1-10, internal forces in a cantilever (Statics 5)','Problem 1-58, the C-clamp at section A–A (Statics 5)','the stepped bar sized from allowable stresses (Statics 6)','the rope holding a box, normal stress in the rope (Statics 6)'];
+let M={left:420,run:false,id:null,ex:rnd(EX)};
+const mmss=s=>{const a=Math.abs(s);return (s<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+const showT=()=>{$('tm').textContent=mmss(M.left);$('tm').classList.toggle('over',M.left<0)};
+$('exname').textContent=M.ex.charAt(0).toUpperCase()+M.ex.slice(1)+'.';
+$('trun').addEventListener('click',()=>{if(M.run){clearInterval(M.id);M.run=false}else{M.id=setInterval(()=>{M.left--;showT()},1000);M.run=true}$('trun').textContent=M.run?'Pause':'Start'});
+$('trst').addEventListener('click',()=>{clearInterval(M.id);M.run=false;M.left=420;showT();$('trun').textContent='Start'});
+$('tex').addEventListener('click',()=>{let n;do{n=rnd(EX)}while(n===M.ex);M.ex=n;$('exname').textContent=n.charAt(0).toUpperCase()+n.slice(1)+'.';$('trst').click()});
+$('cl').innerHTML=TOP5.map(x=>x.charAt(0).toUpperCase()+x.slice(1).replace(/;$|\.$/,'')).concat(['Whether the result is realistic','Talking freely, without reading from the outline']).map((x,j)=>`<li><label for="cl${j}"><input type="checkbox" id="cl${j}"><span>${x}</span></label></li>`).join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';document.body.appendChild(s)"></script>
+</body>
+</html>
